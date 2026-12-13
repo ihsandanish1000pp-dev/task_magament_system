@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks - Task Manager</title>
+    <link rel="stylesheet" href="MyTasks.css">
+    <script src="Mytask.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>Task Manager</h2>
+
+            <nav>
+                <a href="Home.html">Dashboard</a>
+                <a href="MyTasks.html" class="active">My Tasks</a>
+                <a href="AddTask.html">Add Task</a>
+                <a href="CompletedTasks.html">Completed Tasks</a>
+                <a href="Settings.html">Settings</a>
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header>
+                <h1>My Tasks</h1>
+                <p>Manage and organize all your tasks here.</p>
+            </header>
+
+            <!-- Task Actions -->
+            <section class="recent-tasks">
+
+                <h2>All Tasks</h2>
+
+                <a href="AddTask.html">
+                    <button type="button">+ Add New Task</button>
+                </a>
+
+                <!-- Task Table -->
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Task Name</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Due Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Learn JavaScript</td>
+                            <td>High</td>
+                            <td>Pending</td>
+                            <td>20 Dec 2026</td>
+                            <td>
+                                <button type="button">Edit</button>
+                                <button type="button">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Practice HTML & CSS</td>
+                            <td>Medium</td>
+                            <td>In Progress</td>
+                            <td>22 Dec 2026</td>
+                            <td>
+                                <button type="button">Edit</button>
+                                <button type="button">Delete</button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

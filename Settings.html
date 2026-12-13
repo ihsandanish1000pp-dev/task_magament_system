@@ -1,0 +1,104 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Task Manager</title>
+    <link rel="stylesheet" href="setting.css">
+    <script src="setting.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>Task Manager</h2>
+
+            <nav>
+                <a href="Home.html">Dashboard</a>
+                <a href="MyTasks.html">My Tasks</a>
+                <a href="AddTask.html">Add Task</a>
+                <a href="CompletedTasks.html">Completed Tasks</a>
+                <a href="Settings.html" class="active">Settings</a>
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header>
+                <h1>Settings</h1>
+                <p>Manage your account and application preferences.</p>
+            </header>
+
+            <!-- Profile Settings -->
+            <section class="settings-container">
+
+                <h2>Profile Information</h2>
+
+                <form>
+
+                    <div class="form-group">
+                        <label for="userName">Full Name</label>
+                        <input type="text" id="userName"
+                            placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userEmail">Email Address</label>
+                        <input type="email" id="userEmail"
+                            placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userPassword">New Password</label>
+                        <input type="password" id="userPassword"
+                            placeholder="Enter new password">
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        Save Changes
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Application Settings -->
+            <section class="settings-container">
+
+                <h2>Application Preferences</h2>
+
+                <div class="setting-option">
+                    <div>
+                        <h3>Email Notifications</h3>
+                        <p>Receive notifications about your tasks.</p>
+                    </div>
+
+                    <input type="checkbox" id="notifications">
+                </div>
+
+                <div class="setting-option">
+                    <div>
+                        <h3>Dark Mode</h3>
+                        <p>Enable dark appearance for the application.</p>
+                    </div>
+
+                    <input type="checkbox" id="darkMode">
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Completed Tasks - Task Manager</title>
+    <link rel="stylesheet" href="completeTask.css">
+    <script src="completeTask.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>Task Manager</h2>
+
+            <nav>
+                <a href="Home.html">Dashboard</a>
+                <a href="MyTasks.html">My Tasks</a>
+                <a href="AddTask.html">Add Task</a>
+                <a href="CompletedTasks.html" class="active">Completed Tasks</a>
+                <a href="Settings.html">Settings</a>
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header>
+                <h1>Completed Tasks</h1>
+                <p>Here you can see all your successfully completed tasks.</p>
+            </header>
+
+            <!-- Statistics -->
+            <section class="completed-stats">
+
+                <div class="stat-card">
+                    <h3>Completed Tasks</h3>
+                    <h2>2</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Completion Status</h3>
+                    <h2>100%</h2>
+                </div>
+
+            </section>
+
+            <!-- Completed Tasks Table -->
+            <section class="completed-container">
+
+                <h2>All Completed Tasks</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Task Name</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Completed Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Learn HTML & CSS</td>
+                            <td>High</td>
+                            <td>
+                                <span class="status completed">Completed</span>
+                            </td>
+                            <td>10 Dec 2026</td>
+                        </tr>
+
+                        <tr>
+                            <td>Create Portfolio Website</td>
+                            <td>Medium</td>
+                            <td>
+                                <span class="status completed">Completed</span>
+                            </td>
+                            <td>12 Dec 2026</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
