@@ -179,3 +179,49 @@ header p {
     padding: 20px;
   }
 }
+
+
+
+/* Saved Tasks Container */
+.saved-tasks-container {
+    margin-top: 30px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.saved-tasks-container h2 {
+    font-size: 22px;
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+/* Task Card */
+.task-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #2563eb;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 15px;
+    transition: 0.3s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.task-card h3 {
+    color: #1e293b;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.task-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 8px 0;
+    line-height: 1.5;
+}

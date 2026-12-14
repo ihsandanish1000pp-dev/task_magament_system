@@ -4,14 +4,36 @@ let TaskDescription = document.getElementById("taskDescription");
 let Taskpriority = document.getElementById("priority");
 let Taskstatus = document.getElementById("status");
 let TaskdueDate = document.getElementById("dueDate");
-
+let ListTask = document.getElementById("TaskList");
+let tasks = [];
 Addtask.addEventListener("submit", function (event) {
   event.preventDefault();
-  console.log(TaskInput.value);
-  console.log(TaskDescription.value);
-  console.log(Taskpriority.value);
-  console.log(Taskstatus.value);
-  console.log(TaskdueDate.value);
+  let task = {
+    Name: TaskInput.value,
+    Description: TaskDescription.value,
+    Priority: Taskpriority.value,
+    status: Taskstatus.value,
+    dueDate: TaskdueDate.value,
+  };
+
+  console.log(task);
+  tasks.push(task);
+  let tasksd = JSON.parse(localStorage.getItem("tasks")) || [];
+  localStorage.setItem("tasks", JSON.stringify(tasksd));
+
+  ListTask.innerHTML = tasks.map(function (item) {
+    return `
+        
+         <div class = 'task-card' >
+            <h3> ${item.Name} </h3>
+            <p>${item.Description}</p>
+            <p>${item.Priority}</p>
+            <p>${item.status}</p>
+            <p>${item.dueDate}</p>
+         </div>
+     
+     `;
+  }).join("");
 });
 
 TaskInput.addEventListener("click", function () {
@@ -33,3 +55,11 @@ Taskstatus.addEventListener("click", function () {
 TaskdueDate.addEventListener("click", function () {
   console.log(TaskdueDate.value);
 });
+
+// ListTask.innerHTML = `
+
+//    <div class ='task-card'>
+//          <h3> ${task.Name}  </h3>
+//    </div>
+
+// `
