@@ -1,3 +1,5 @@
+
+
 let Addtask = document.getElementById("taskForm");
 let TaskInput = document.getElementById("taskName");
 let TaskDescription = document.getElementById("taskDescription");
@@ -19,10 +21,14 @@ Addtask.addEventListener("submit", function (event) {
   console.log(task);
   tasks.push(task);
   let tasksd = JSON.parse(localStorage.getItem("tasks")) || [];
+
+  tasksd.push(task);
+
   localStorage.setItem("tasks", JSON.stringify(tasksd));
 
-  ListTask.innerHTML = tasks.map(function (item) {
-    return `
+  ListTask.innerHTML = tasks
+    .map(function (item) {
+      return `
         
          <div class = 'task-card' >
             <h3> ${item.Name} </h3>
@@ -33,7 +39,8 @@ Addtask.addEventListener("submit", function (event) {
          </div>
      
      `;
-  }).join("");
+    })
+    .join("");
 });
 
 TaskInput.addEventListener("click", function () {
