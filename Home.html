@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task Management System</title>
     <link rel="stylesheet" href="style.css">
-     <script src="script.js"></script>
 </head>
 
 <body>
@@ -39,22 +38,22 @@
 
                 <div class="stat-card">
                     <h3>Total Tasks</h3>
-                    <h2>0</h2>
+                    <h2 id="totalTasks">0</h2>
                 </div>
 
                 <div class="stat-card">
                     <h3>Pending Tasks</h3>
-                    <h2>0</h2>
+                    <h2 id="pendingTasks">0</h2>
                 </div>
 
                 <div class="stat-card">
                     <h3>In Progress</h3>
-                    <h2>0</h2>
+                    <h2 id="progressTasks">0</h2>
                 </div>
 
                 <div class="stat-card">
                     <h3>Completed</h3>
-                    <h2>0</h2>
+                    <h2 id="completedTasks">0</h2>
                 </div>
 
             </section>
@@ -74,7 +73,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="recentTasksBody">
                         <tr>
                             <td>No tasks available</td>
                             <td>-</td>
@@ -90,6 +89,8 @@
 
     </div>
 
+
+    <script src="script.js"></script>
 </body>
 
 </html>

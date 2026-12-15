@@ -1,227 +1,413 @@
-/* Reset */
+
+
+/* =====================================
+   1. RESET & GLOBAL
+===================================== */
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f4f6fb;
-  color: #1e293b;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0b1020;
+    color: #e2e8f0;
+    min-height: 100vh;
 }
 
 .dashboard {
-  display: flex;
-  min-height: 100vh;
+    display: flex;
+    min-height: 100vh;
 }
 
-/* Sidebar */
+/* =====================================
+   2. SIDEBAR
+===================================== */
+
 .sidebar {
-  width: 250px;
-  background: #1e293b;
-  color: white;
-  padding: 25px 20px;
+    width: 260px;
+    min-width: 260px;
+    background: #080d1b;
+    color: white;
+    padding: 30px 20px;
+    border-right: 1px solid #252d43;
+    display: flex;
+    flex-direction: column;
+    animation: sidebarSlide 0.7s ease both;
 }
 
 .sidebar h2 {
-  color: #38bdf8;
-  margin-bottom: 40px;
+    font-size: 25px;
+    font-weight: 700;
+    color: #a78bfa;
+    margin-bottom: 45px;
+    padding-left: 10px;
 }
 
 .sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .sidebar nav a {
-  text-decoration: none;
-  color: #cbd5e1;
-  padding: 14px;
-  border-radius: 8px;
-  transition: 0.3s;
+    display: block;
+    text-decoration: none;
+    color: #a5b0c5;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 15px 16px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
 }
 
-.sidebar nav a:hover,
+.sidebar nav a:hover {
+    background: #292e50;
+    color: white;
+    padding-left: 23px;
+}
+
 .sidebar nav a.active {
-  background: #2563eb;
-  color: white;
+    background: #7357e8;
+    color: white;
+    box-shadow: 0 5px 18px rgba(115, 87, 232, 0.3);
 }
 
-/* Main Content */
+/* =====================================
+   3. MAIN CONTENT
+===================================== */
+
 .main-content {
-  flex: 1;
-  padding: 35px;
+    flex: 1;
+    min-width: 0;
+    padding: 40px;
+    background: #0b1020;
+    animation: pageFade 0.8s ease both;
 }
+
+/* =====================================
+   4. HEADER
+===================================== */
 
 header {
-  margin-bottom: 30px;
+    margin-bottom: 30px;
 }
 
 header h1 {
-  font-size: 30px;
-  margin-bottom: 10px;
+    font-size: 32px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 8px;
 }
 
 header p {
-  color: #64748b;
+    color: #94a3b8;
+    font-size: 15px;
 }
 
-/* Form Container */
+/* =====================================
+   5. TASK FORM CONTAINER
+===================================== */
+
 .task-form-container {
-  background: white;
-  padding: 30px;
-  max-width: 850px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    max-width: 850px;
+    background: #171e32;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #29334d;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    animation: formAppear 0.8s ease both;
 }
 
 .task-form-container h2 {
-  margin-bottom: 25px;
-  font-size: 22px;
+    color: #ffffff;
+    font-size: 23px;
+    margin-bottom: 30px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #29334d;
 }
 
-/* Form Groups */
+/* =====================================
+   6. FORM GROUPS
+===================================== */
+
 .form-group {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 22px;
-  flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
 }
 
 .form-group label {
-  font-size: 14px;
-  font-weight: bold;
-  margin-bottom: 9px;
-  color: #475569;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
 }
+
+/* =====================================
+   7. INPUTS & TEXTAREA
+===================================== */
 
 .form-group input,
 .form-group textarea,
 .form-group select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
-  outline: none;
-  font-size: 14px;
-  font-family: inherit;
+    width: 100%;
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid #35415d;
+    border-radius: 9px;
+    padding: 14px 15px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s ease;
 }
+
+.form-group input {
+    height: 48px;
+}
+
+.form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #64748b;
+}
+
+/* Focus Effect */
 
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
-  border-color: #2563eb;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+    background: #131c32;
 }
 
-/* Textarea */
-.form-group textarea {
-  height: 120px;
-  resize: vertical;
+/* Dropdown Options */
+
+.form-group select {
+    cursor: pointer;
 }
 
-/* Form Row */
+.form-group select option {
+    background: #171e32;
+    color: white;
+}
+
+/* =====================================
+   8. FORM ROW
+===================================== */
+
 .form-row {
-  display: flex;
-  gap: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
 }
 
-/* Buttons */
+/* =====================================
+   9. FORM BUTTONS
+===================================== */
+
 .form-buttons {
-  display: flex;
-  gap: 12px;
-  margin-top: 10px;
+    display: flex;
+    gap: 15px;
+    margin-top: 12px;
 }
 
 .form-buttons button {
-  padding: 12px 22px;
-  border: none;
-  border-radius: 7px;
-  background: #2563eb;
-  color: white;
-  cursor: pointer;
-  font-size: 14px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-.form-buttons button:hover {
-  background: #1d4ed8;
+/* Save Button */
+
+.form-buttons button[type="submit"] {
+    background: #7357e8;
+    color: white;
+    box-shadow: 0 5px 15px rgba(115, 87, 232, 0.2);
 }
+
+.form-buttons button[type="submit"]:hover {
+    background: #6042d1;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(115, 87, 232, 0.3);
+}
+
+/* Reset Button */
 
 .form-buttons .reset-btn {
-  background: #64748b;
+    background: #29334d;
+    color: #cbd5e1;
 }
 
 .form-buttons .reset-btn:hover {
-  background: #475569;
-}
-
-/* Responsive */
-@media (max-width: 600px) {
-  .dashboard {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-  }
-
-  .main-content {
-    padding: 20px;
-  }
-
-  .form-row {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .task-form-container {
-    padding: 20px;
-  }
-}
-
-
-
-/* Saved Tasks Container */
-.saved-tasks-container {
-    margin-top: 30px;
-    padding: 25px;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-}
-
-.saved-tasks-container h2 {
-    font-size: 22px;
-    color: #1e293b;
-    margin-bottom: 20px;
-}
-
-/* Task Card */
-.task-card {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 5px solid #2563eb;
-    border-radius: 10px;
-    padding: 18px;
-    margin-bottom: 15px;
-    transition: 0.3s ease;
-}
-
-.task-card:hover {
+    background: #394663;
+    color: white;
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
 }
 
-.task-card h3 {
-    color: #1e293b;
-    font-size: 19px;
-    margin-bottom: 12px;
+/* =====================================
+   10. SAVED TASKS CONTAINER
+===================================== */
+
+.saved-tasks-container {
+    margin-bottom: 25px;
+    color: #e2e8f0;
 }
 
-.task-card p {
-    color: #64748b;
-    font-size: 14px;
-    margin: 8px 0;
-    line-height: 1.5;
+#TaskList {
+    background: #171e32;
+    border: 1px solid #29334d;
+    border-radius: 12px;
+    color: #e2e8f0;
+}
+
+/* =====================================
+   11. ANIMATIONS
+===================================== */
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sidebarSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes formAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   12. SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b1020;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #45416f;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8065ed;
+}
+
+/* =====================================
+   13. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+    .main-content {
+        padding: 30px;
+    }
+
+    .task-form-container {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        padding: 22px 18px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .sidebar nav a {
+        padding: 12px;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .main-content {
+        padding: 24px 16px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .task-form-container {
+        padding: 22px 17px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }

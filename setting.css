@@ -1,6 +1,8 @@
 
+/* =====================================
+   1. RESET & GLOBAL STYLING
+===================================== */
 
-/* Reset */
 * {
     margin: 0;
     padding: 0;
@@ -8,9 +10,10 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f6fb;
-    color: #1e293b;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0b1020;
+    color: #e2e8f0;
+    min-height: 100vh;
 }
 
 .dashboard {
@@ -18,17 +21,28 @@ body {
     min-height: 100vh;
 }
 
-/* Sidebar */
+/* =====================================
+   2. SIDEBAR
+===================================== */
+
 .sidebar {
-    width: 250px;
-    background: #1e293b;
+    width: 260px;
+    min-width: 260px;
+    background: #080d1b;
     color: white;
-    padding: 25px 20px;
+    padding: 30px 20px;
+    border-right: 1px solid #252d43;
+    display: flex;
+    flex-direction: column;
+    animation: sidebarSlide 0.7s ease both;
 }
 
 .sidebar h2 {
-    color: #38bdf8;
-    margin-bottom: 40px;
+    font-size: 25px;
+    font-weight: 700;
+    color: #a78bfa;
+    margin-bottom: 45px;
+    padding-left: 10px;
 }
 
 .sidebar nav {
@@ -38,103 +52,160 @@ body {
 }
 
 .sidebar nav a {
+    display: block;
     text-decoration: none;
-    color: #cbd5e1;
-    padding: 14px;
-    border-radius: 8px;
-    transition: 0.3s;
+    color: #a5b0c5;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 15px 16px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
 }
 
-.sidebar nav a:hover,
-.sidebar nav a.active {
-    background: #2563eb;
+.sidebar nav a:hover {
+    background: #292e50;
     color: white;
+    padding-left: 23px;
 }
 
-/* Main Content */
+.sidebar nav a.active {
+    background: #7357e8;
+    color: white;
+    box-shadow: 0 5px 18px rgba(115, 87, 232, 0.3);
+}
+
+/* =====================================
+   3. MAIN CONTENT
+===================================== */
+
 .main-content {
     flex: 1;
-    padding: 35px;
+    min-width: 0;
+    padding: 40px;
+    background: #0b1020;
+    animation: pageFade 0.8s ease both;
 }
 
+/* =====================================
+   4. HEADER
+===================================== */
+
 header {
-    margin-bottom: 30px;
+    margin-bottom: 35px;
 }
 
 header h1 {
-    font-size: 30px;
-    margin-bottom: 10px;
+    font-size: 32px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 8px;
 }
 
 header p {
-    color: #64748b;
+    color: #94a3b8;
+    font-size: 15px;
 }
 
-/* Settings Container */
+/* =====================================
+   5. SETTINGS CONTAINERS
+===================================== */
+
 .settings-container {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    margin-bottom: 25px;
     max-width: 850px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    background: #171e32;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    border: 1px solid #29334d;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    animation: cardAppear 0.8s ease both;
+}
+
+.settings-container:nth-of-type(2) {
+    animation-delay: 0.2s;
 }
 
 .settings-container h2 {
-    margin-bottom: 25px;
-    font-size: 21px;
+    color: #ffffff;
+    font-size: 22px;
+    margin-bottom: 28px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #29334d;
 }
 
-/* Form */
+/* =====================================
+   6. FORM GROUPS
+===================================== */
+
 .form-group {
     display: flex;
     flex-direction: column;
-    margin-bottom: 20px;
+    margin-bottom: 23px;
 }
 
 .form-group label {
+    color: #cbd5e1;
     font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 9px;
-    color: #475569;
+    font-weight: 600;
+    margin-bottom: 10px;
 }
 
 .form-group input {
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    outline: none;
+    width: 100%;
+    height: 48px;
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid #35415d;
+    border-radius: 9px;
+    padding: 12px 15px;
     font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: #64748b;
 }
 
 .form-group input:focus {
-    border-color: #2563eb;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+    background: #131c32;
 }
 
-/* Save Button */
+/* =====================================
+   7. SAVE BUTTON
+===================================== */
+
 .save-btn {
-    background: #2563eb;
+    background: #7357e8;
     color: white;
     border: none;
-    padding: 12px 22px;
-    border-radius: 7px;
-    cursor: pointer;
+    padding: 14px 26px;
+    border-radius: 9px;
     font-size: 14px;
-    transition: 0.3s;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
 .save-btn:hover {
-    background: #1d4ed8;
+    background: #6042d1;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(115, 87, 232, 0.3);
 }
 
-/* Setting Options */
+/* =====================================
+   8. APPLICATION PREFERENCES
+===================================== */
+
 .setting-option {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 18px 0;
-    border-bottom: 1px solid #e2e8f0;
-    gap: 15px;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #29334d;
 }
 
 .setting-option:last-child {
@@ -142,38 +213,153 @@ header p {
 }
 
 .setting-option h3 {
+    color: #e2e8f0;
     font-size: 16px;
     margin-bottom: 7px;
 }
 
 .setting-option p {
-    color: #64748b;
+    color: #94a3b8;
     font-size: 13px;
+    line-height: 1.5;
 }
 
-/* Checkbox */
-.setting-option input {
-    width: 19px;
-    height: 19px;
+/* =====================================
+   9. CHECKBOX DESIGN
+===================================== */
+
+.setting-option input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #8b5cf6;
     cursor: pointer;
-    accent-color: #2563eb;
+    flex-shrink: 0;
 }
 
-/* Responsive */
-@media (max-width: 600px) {
+/* =====================================
+   10. ANIMATIONS
+===================================== */
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sidebarSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   11. SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b1020;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #45416f;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8065ed;
+}
+
+/* =====================================
+   12. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+    .main-content {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 700px) {
     .dashboard {
         flex-direction: column;
     }
 
     .sidebar {
         width: 100%;
+        min-width: 100%;
+        padding: 22px 18px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .sidebar nav a {
+        padding: 12px;
+        font-size: 13px;
+        text-align: center;
     }
 
     .main-content {
-        padding: 20px;
+        padding: 24px 16px;
+    }
+
+    header h1 {
+        font-size: 27px;
     }
 
     .settings-container {
-        padding: 20px;
+        padding: 22px 17px;
+    }
+
+    .setting-option {
+        align-items: flex-start;
+    }
+
+    .save-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
