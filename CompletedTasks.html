@@ -7,7 +7,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Completed Tasks - Task Manager</title>
     <link rel="stylesheet" href="completeTask.css">
-    <script src="completeTask.js"></script>
 </head>
 
 <body>
@@ -42,12 +41,12 @@
 
                 <div class="stat-card">
                     <h3>Completed Tasks</h3>
-                    <h2>2</h2>
+                    <h2 id="completedCount">5</h2>
                 </div>
 
                 <div class="stat-card">
                     <h3>Completion Status</h3>
-                    <h2>100%</h2>
+                    <h2 id="completionStatus">0%</h2>
                 </div>
 
             </section>
@@ -68,26 +67,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-
-                        <tr>
-                            <td>Learn HTML & CSS</td>
-                            <td>High</td>
-                            <td>
-                                <span class="status completed">Completed</span>
-                            </td>
-                            <td>10 Dec 2026</td>
-                        </tr>
-
-                        <tr>
-                            <td>Create Portfolio Website</td>
-                            <td>Medium</td>
-                            <td>
-                                <span class="status completed">Completed</span>
-                            </td>
-                            <td>12 Dec 2026</td>
-                        </tr>
-
+                    <tbody id="completedTableBody">
                     </tbody>
 
                 </table>
@@ -98,5 +78,7 @@
 
     </div>
 
+
+    <script src="completeTask.js"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@ Addtask.addEventListener("submit", function (event) {
     Description: TaskDescription.value,
     Priority: Taskpriority.value,
     status: Taskstatus.value,
+    status: "Completed",
     dueDate: TaskdueDate.value,
   };
 
